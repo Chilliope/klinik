@@ -26,7 +26,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    $biaya=$jenis==='BPJS'?0:(float)$d['tarif_periksa'];
    $s=$koneksi->prepare("INSERT INTO kunjungan(no_rm,id_dokter,tanggal_kunjungan,keluhan,jenis_pembayaran,biaya_periksa,total_biaya,status_kunjungan) VALUES(?,?,CURDATE(),?,?,?,?,'Menunggu')");
    $s->execute([$no,$dokter,$keluhan,$jenis,$biaya,$biaya]);$id=(int)$koneksi->lastInsertId();
-   $s=$koneksi->prepare("SELECT COUNT(*) FROM kunjungan WHERE tanggal_kunjungan=CURDATE() AND id_dokter=? AND id_kunjungan<=? AND status_kunjungan<>'Batal'");$s->execute([$dokter,$id]);$n=(int)$s->fetchColumn();
+   $s=$koneksi->prepare("SELECT COUNT(*) FROM kunjungan WHERE tanggal_kunjungan=CURDATE() AND id_dokter=? AND id_kunjungan<=?");$s->execute([$dokter,$id]);$n=(int)$s->fetchColumn();
    catat_log($koneksi,'kunjungan','INSERT',$id);pesan('success','Pendaftaran berhasil. Nomor antrean: A'.str_pad((string)$n,3,'0',STR_PAD_LEFT));header('Location: index.php?halaman=antrean');exit;
   }
   if($aksi==='update_kunjungan'){
