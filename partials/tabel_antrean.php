@@ -1,0 +1,6 @@
+<?php
+$stmt=$koneksi->prepare("SELECT k.*,p.nama_pasien,d.nama_dokter,po.nama_poli FROM kunjungan k JOIN pasien p ON p.no_rm=k.no_rm JOIN dokter d ON d.id_dokter=k.id_dokter JOIN poli po ON po.id_poli=d.id_poli WHERE k.tanggal_kunjungan=? ORDER BY d.nama_dokter,k.id_kunjungan");
+$stmt->execute([$hari_ini]);$antrean=$stmt->fetchAll();$urutan=[];
+?>
+<div class="table-wrap"><table><thead><tr><th>No. Antrean</th><th>Pasien</th><th>Dokter / Poli</th><th>Keluhan</th><th>Status</th></tr></thead><tbody>
+<?php foreach($antrean as $a):$key=(string)$a['id_dokter'];$urutan[$key]=($urutan[$key]??0)+1;?><tr><td><span class="queue-number">A<?=str_pad((string)$urutan[$key],3,'0',STR_PAD_LEFT)?></span></td><td><strong><?=e($a['nama_pasien'])?></strong><small class="table-sub"><?=e($a['no_rm'])?></small></td><td><strong><?=e($a['nama_dokter'])?></strong><small class="table-sub"><?=e($a['nama_poli'])?></small></td><td class="truncate-cell"><?=e($a['keluhan'])?></td><td><?=label_status($a['status_kunjungan'])?></td></tr><?php endforeach;if(!$antrean):?><tr><td colspan="5" class="empty-state">Belum ada antrean. <a class="text-link" href="index.php?halaman=pendaftaran">Daftarkan pasien →</a></td></tr><?php endif;?></tbody></table></div>
