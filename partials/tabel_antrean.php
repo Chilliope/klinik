@@ -1,5 +1,5 @@
 <?php
-$stmt=$koneksi->prepare("SELECT k.*,p.nama_pasien,d.nama_dokter,po.nama_poli FROM kunjungan k JOIN pasien p ON p.no_rm=k.no_rm JOIN dokter d ON d.id_dokter=k.id_dokter JOIN poli po ON po.id_poli=d.id_poli WHERE k.tanggal_kunjungan=? ORDER BY d.nama_dokter,k.id_kunjungan");
+$stmt=$koneksi->prepare("SELECT k.*,p.nama_pasien,d.nama_dokter,po.nama_poli FROM kunjungan k JOIN pasien p ON p.no_rm=k.no_rm JOIN dokter d ON d.id_dokter=k.id_dokter JOIN poli po ON po.id_poli=d.id_poli WHERE k.tanggal_kunjungan=? AND k.status_kunjungan<>'Batal' ORDER BY d.nama_dokter,k.id_kunjungan");
 $stmt->execute([$hari_ini]);$antrean=$stmt->fetchAll();$urutan=[];
 ?>
 <div class="table-wrap"><table><thead><tr><th>No. Antrean</th><th>Pasien</th><th>Dokter / Poli</th><th>Keluhan</th><th>Status</th></tr></thead><tbody>
